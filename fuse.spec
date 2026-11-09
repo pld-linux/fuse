@@ -1,6 +1,5 @@
 #
 # Conditional build:
-%bcond_with	svga		# svgalib UI
 %bcond_without	fb		# framebuffer UI
 %bcond_without	gtk3		# GTK+ 3 UI
 %bcond_without	sdl2		# SDL2 UI
@@ -37,7 +36,6 @@ BuildRequires:	pkgconfig
 %{?with_pulseadio:BuildRequires:	pulseaudio-devel}
 BuildRequires:	rpmbuild(macros) >= 2.043
 BuildRequires:	sed >= 4.0
-%{?with_svga:BuildRequires:	svgalib-devel}
 BuildRequires:	xorg-lib-libX11-devel
 BuildRequires:	zlib-devel
 BuildRoot:	%{tmpdir}/%{name}-%{version}-root-%(id -u -n)
@@ -158,36 +156,6 @@ właściwości to:
 
 W tym pakiecie znajdują się pliki dla wersji korzystającej z SDL2.
 
-%package svga
-Summary:	Free Unix Spectrum Emulator (svga version)
-Summary(pl.UTF-8):	Darmowy uniksowy emulator ZX Spectrum (wersja na svgalib)
-Group:		Applications/Emulators
-Requires:	%{name}-common = %{version}-%{release}
-
-%description svga
-fuse is Free Unix Spectrum Emulator. What Fuse does have:
-
-* Working 48K/128K/+2/+2A Speccy emulation, running at true Speccy
-  speed on any computer you're likely to try it on (it runs at full
-  speed on a SparcStation 4 unless you do too much graphics intensive
-  stuff).
-* Support for loading from .tzx files.
-* Sound emulation.
-* Emulation of several printers for ZX Spectrum.
-
-This package contains files for svga version.
-
-%description svga -l pl.UTF-8
-fuse (Free Unix Spectrum Emulator) jest emulatorem ZX Spectrum. Jego
-właściwości to:
-
-* Emulacja ZX Spectrum 48K/128K/+2/+2A.
-* Możliwość ładowania programów z plików .tzx.
-* Dźwięk.
-* Emulacja kilku drukarek przeznaczonych dla ZX Spectrum.
-
-W tym pakiecie znajdują się pliki dla wersji korzystającej z svgalib.
-
 %package gtk3
 Summary:	Free Unix Spectrum Emulator (GTK+ 3 version)
 Summary(pl.UTF-8):	Darmowy uniksowy emulator ZX Spectrum (wersja GTK+ 3)
@@ -238,7 +206,7 @@ Bashowe dopełnianie składni poleceń emulatora FUSE.
 %patch -P0 -p1
 
 # PLD uses per-backend fuse program instead of just "fuse"
-%{__sed} -i -e '/^complete /s/ fuse$/ fuse-fb fuse-gtk3 fuse-sdl2 fuse-svga/' data/shell-completion/bash/fuse
+%{__sed} -i -e '/^complete /s/ fuse$/ fuse-fb fuse-gtk3 fuse-sdl2/' data/shell-completion/bash/fuse
 %{__rm} -f settings.c settings.h options.h ui/gtk3/menu_data.ui
 
 %build
@@ -262,19 +230,6 @@ cd build-sdl2
 	%{common_opts} \
 	--program-suffix=-sdl2 \
 	--with-sdl2
-%{__make}
-cd ..
-%endif
-
-# svga
-%if %{with svga}
-mkdir build-svga
-cd build-svga
-%define configuredir ..
-%configure \
-	%{common_opts} \
-	--program-suffix=-svga \
-	--with-svgalib
 %{__make}
 cd ..
 %endif
@@ -326,11 +281,6 @@ rm -rf $RPM_BUILD_ROOT
 	DESTDIR=$RPM_BUILD_ROOT
 %endif
 
-%if %{with svga}
-%{__make} -C build-svga install \
-	DESTDIR=$RPM_BUILD_ROOT
-%endif
-
 %if %{with fb}
 %{__make} -C build-fb install \
 	DESTDIR=$RPM_BUILD_ROOT
@@ -368,13 +318,6 @@ rm -rf $RPM_BUILD_ROOT
 %defattr(644,root,root,755)
 %attr(755,root,root) %{_bindir}/fuse-sdl2
 %{_mandir}/man1/fuse-sdl2.1*
-%endif
-
-%if %{with svga}
-%files svga
-%defattr(644,root,root,755)
-%attr(755,root,root) %{_bindir}/fuse-svga
-%{_mandir}/man1/fuse-svga.1*
 %endif
 
 %files -n bash-completion-fuse
