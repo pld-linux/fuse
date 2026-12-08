@@ -6,18 +6,18 @@
 %bcond_with	libao		# libao instead of alsa in fb/gtk UIs
 %bcond_without	pulseaudio	# pulseaudio instead of alsa in fb/gtk UIs
 #
-%define		libspectrum_ver	1.8.0
+%define		libspectrum_ver	1.9.0
 Summary:	Free Unix Spectrum Emulator
 Summary(pl.UTF-8):	Darmowy uniksowy emulator ZX Spectrum
 Name:		fuse
-Version:	1.10.1
+Version:	1.10.2
 Release:	1
 License:	GPL v2+
 Group:		Applications/Emulators
 Source0:	https://downloads.sourceforge.net/fuse-emulator/%{name}-%{version}.tar.gz
-# Source0-md5:	f1f44793263dc15660df6873513cf76e
+# Source0-md5:	5a813a4e434d902f4a473b9a64a55fb8
 Patch0:		https://downloads.sourceforge.net/fdd3000e/v_0.2.1/%{name}-%{version}-fdd3000-0.2.1.1.diff
-# Patch0-md5:	a95163b3a6062a13375d2e2fe0b64801
+# Patch0-md5:	334710ac5f2863d472c353be3271f9ea
 URL:		https://fuse-emulator.sourceforge.net/
 %{?with_sdl2:BuildRequires:	SDL2-devel}
 %{!?with_libao:BuildRequires:	alsa-lib-devel}
@@ -229,7 +229,7 @@ cd build-sdl2
 %configure \
 	%{common_opts} \
 	--program-suffix=-sdl2 \
-	--with-sdl2
+	--with-sdl
 %{__make}
 cd ..
 %endif
